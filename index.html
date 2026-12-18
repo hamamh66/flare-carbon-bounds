@@ -1,0 +1,45 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Flare combustion | Component bounds</title>
+<style>
+body{font:16px/1.5 system-ui;margin:auto;padding:4vw;max-width:950px;color:#173648;background:#f3f6f6}
+h1,h2{font:clamp(27px,4vw,42px) Georgia;margin:12px 0}h2{font-size:24px}
+section,header{background:white;padding:22px;border-radius:12px;margin:16px 0;border:1px solid #dce4e3}
+.grid,header{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:14px}header{background:#123446;color:white}b{display:block;color:#86ebd9;font-size:25px}label{font-size:14px}
+input,button{padding:10px;font:inherit;border:1px solid #b7c6c6;border-radius:6px}input{display:block;width:100%;box-sizing:border-box;margin-top:5px}
+button{cursor:pointer;background:#00695f;color:white;margin:4px 2px}small,a{color:#435f70}
+svg{width:100%;max-height:285px}#msg{font-weight:600;color:#00685d}footer{font-size:14px}
+</style>
+<small>H. HAMAM &nbsp; / &nbsp; FLARE MEASUREMENTS &nbsp; · &nbsp; CARBON BALANCE</small>
+<h1>What does overall efficiency guarantee?</h1>
+<p>Choose a component’s share of inlet <strong>carbon</strong>. Methane supplies 80% of the carbon in a feed of 80 mol of methane and 10 mol of ethane, although it accounts for 88.89% of the fuel molecules.</p>
+<button onclick="preset(80)">Methane · Table 1</button> <button onclick="preset(20)">Ethane · Table 1</button> <button onclick="preset(2)">Minor component</button> <button onclick="preset(100)">Single fuel</button>
+<section class=grid>
+<label>Combustion efficiency (%)<input id=e value=98 type=number step=any></label>
+<label>Inlet carbon share (%)<input id=w value=80 type=number step=any></label>
+<label>Other carbon L (%)<input id=l value=0 type=number step=any></label>
+<label>Destruction target (%)<input id=d value=98 type=number step=any></label>
+</section>
+<header aria-live=polite><div>Minimum DRE<b id=lo></b></div><div>Maximum DRE<b id=hi></b></div><div>CE needed if L is unknown<b id=need></b></div></header>
+<p id=msg role=status></p>
+<section><h2>Lowest possible destruction efficiency</h2>
+<svg viewBox="0 0 620 255" role=img aria-label="Lower destruction bound versus carbon share" id=plot></svg>
+<p>Teal shows the lower bound at the selected L. The dashed line shows overall combustion efficiency. The point marks the selected carbon share. At zero share, DRE is undefined.</p>
+<details open><summary>How the interval is calculated</summary><p>Use fractions in the formulas. E is the fraction of inlet fuel carbon discharged as CO₂. L is the fraction discharged as CO, soot or products outside CO₂ and the list of inlet hydrocarbons. Set L to zero for the most conservative lower bound when L is unknown.</p>
+<p>U = 1 − E − L. With no net formation of any listed fuel, the interval is [max(0, 1 − U/w), min(1, (1 − U)/w)]. If L is unknown the maximum can reach 100%. The minimum E that guarantees target d using the share w alone is 1 − w(1 − d).</p>
+<p>These are conservation bounds for integrated flows. They do not predict reaction rates or convert a concentration ratio into a flux.</p></details></section>
+<footer>Habib Hamam · Offline companion to the Comment on <a href="https://doi.org/10.1016/j.pecs.2025.101235">Daun and Spinti, PECS 110 (2025) 101235</a>.</footer>
+<script>
+const $=id=>document.getElementById(id),keys=['e','w','l','d'],set=(id,v)=>$(id).textContent=v
+function preset(w){keys.forEach((id,i)=>$(id).value=[98,w,0,98][i]);update()}
+function update(){
+const [E,w,L,d]=keys.map(id=>$(id).valueAsNumber/100)
+if(!(E>=0&&E<=1&&w>0&&w<=1&&L>=0&&L+E<=1&&d>0&&d<=1)){for(let id of ['lo','hi','need','plot'])set(id,'');set('msg','Use 0–100%. Share and target must be positive. CE plus L cannot exceed 100%.');return}
+const U=Math.max(0,1-(E+L)),lower=s=>Math.max(0,1-U/s),low=lower(w),high=Math.min(1,(E+L)/w),need=1-w*(1-d),pct=v=>(v*100).toFixed(3)+'%'
+set('lo',pct(low));set('hi',pct(high));set('need',pct(need));set('msg',low+1e-12>=d?'Target guaranteed for the specified L.':high+1e-12<d?'Target outside the feasible interval.':'Target possible, but not guaranteed.')
+const X=x=>50+540*x,Y=y=>212-190*y
+let lines=''
+for(let t of [0,.25,.5,.75,1])lines+='<path stroke="#d7e2e2" d="M50 '+Y(t)+'h540"/><text x="12" y="'+(Y(t)+4)+'">'+100*t+'</text><text text-anchor="middle" x="'+X(t)+'" y="231">'+100*t+'</text>'
+let pts=Array.from({length:1000},(_,j)=>(j+1)/1000).concat([w,...(U>0?[U]:[])]).sort((a,b)=>a-b)
+$('plot').innerHTML='<g fill="#16384b" font-size="13"><text x="50" y="14">DRE (%)</text>'+lines+'<text x="250" y="253">Inlet carbon share (%)</text></g><polyline fill="none" stroke="#007a6c" stroke-width="3" points="'+pts.map(t=>X(t)+','+Y(lower(t))).join(' ')+'"/><path stroke="#b34623" stroke-width="2" stroke-dasharray="6 4" d="M50 '+Y(E)+'h540"/><circle r="6" cx="'+X(w)+'" cy="'+Y(low)+'" fill="#142f46"/>'
+}
+document.addEventListener('input',update);update()
+</script></html>

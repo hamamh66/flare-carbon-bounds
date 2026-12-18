@@ -1,0 +1,21 @@
+{
+  "title": "Carbon balance bounds for flare combustion and species destruction",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Hamam, Habib",
+      "orcid": "0000-0002-5320-1012",
+      "affiliation": "Universit\u00e9 de Moncton"
+    }
+  ],
+  "description": "Exact elemental balances, sharp component bounds, an enumeration over 526,680 carbon allocations and an interactive calculator. All outlet examples are constructed. No field data are inferred.",
+  "related_identifiers": [
+    {
+      "identifier": "10.1016/j.pecs.2025.101235",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ]
+}

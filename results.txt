@@ -1,0 +1,24 @@
+C,H,O = (100, 380, 390) CE, methane, ethane, L = 98.0000% 97.5000% 100.0000% 0.0000%
+C,H,O = (100, 380, 390) CE, methane, ethane, L = 98.0000% 100.0000% 90.0000% 0.0000%
+Common estimate, actual A and B (mol/s): 1.6 2 0
+C,H,O = (1000, 3800, 3900) CE, methane, ethane, L = 97.7000% 97.5000% 99.0000% 0.1000%
+Inlet carbon share 100 percent. DRE range at L=0: 98.0000% 98.0000%
+Inlet carbon share 90 percent. DRE range at L=0: 97.7778% 100.0000%
+Inlet carbon share 80 percent. DRE range at L=0: 97.5000% 100.0000%
+Inlet carbon share 50 percent. DRE range at L=0: 96.0000% 100.0000%
+Inlet carbon share 20 percent. DRE range at L=0: 90.0000% 100.0000%
+Inlet carbon share 10 percent. DRE range at L=0: 80.0000% 100.0000%
+Inlet carbon share 5 percent. DRE range at L=0: 60.0000% 100.0000%
+Inlet carbon share 2 percent. DRE range at L=0: 0.0000% 100.0000%
+Feed/outlet states: 526680 fixed feed, CE and L groups: 39501
+States with first DRE below CE: 122198 (grid counts, not probabilities)
+Shaw, printed, relative reduction in complement: 98.0000% 99.3915% 69.5740%
+Interval with specified other carbon: 97.5000% 100.0000%
+Minimum CE for target when other carbon is unknown: 98.4000%
+Interval with specified other carbon: 90.0000% 100.0000%
+Minimum CE for target when other carbon is unknown: 99.6000%
+Interval with specified other carbon: 0.0000% 100.0000%
+Minimum CE for target when other carbon is unknown: 99.9600%
+All checks passed.
+Interval with specified other carbon: 97.5000% 100.0000%
+Minimum CE for target when other carbon is unknown: 98.4000%
